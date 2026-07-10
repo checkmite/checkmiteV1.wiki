@@ -306,7 +306,7 @@ file=@image.png
 모델 서버 호출:
 
 ```text
-POST {MODEL_RUNTIME_URL}/infer/detection
+POST {MODEL_RUNTIME_URL}/predict/image
 ```
 
 응답:
@@ -497,18 +497,17 @@ Express 백엔드는 모델 런타임을 별도 프로세스로 보고 HTTP로 �
 ### Detection
 
 ```text
-POST {MODEL_RUNTIME_URL}/infer/detection
+POST {MODEL_RUNTIME_URL}/predict/image
 ```
 
 요청 payload:
 
-```json
-{
-  "cultureBoxId": "uuid",
-  "filePath": "uploads/file.png",
-  "measuredAt": "2026-05-30T06:30:00.000Z"
-}
+```text
+Content-Type: multipart/form-data
+file=@image.png
 ```
+
+백엔드의 `POST /api/analysis/detection`은 사육박스 ID, 측정 시각, 업로드 파일 저장을 처리한 뒤 모델 서버의 `POST /predict/image`를 호출합니다.
 
 기대 응답:
 

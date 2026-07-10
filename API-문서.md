@@ -74,7 +74,8 @@ http://localhost:8000
 GET  /health
 GET  /model/info
 POST /predict/image
-POST /infer/detection
 POST /infer/density
 POST /infer/vitality
 ```
+
+이미지 객체 탐지는 모델 API에서는 `POST /predict/image`를 사용하고, 백엔드에서는 `POST /api/analysis/detection`이 이를 감싸서 호출합니다.

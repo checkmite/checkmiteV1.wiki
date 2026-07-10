@@ -24,8 +24,10 @@
 | 에폭 | 300, batch 16, patience 50 |
 | 증강 | degrees=45, flipud/fliplr=0.5, mosaic=1.0 |
 
-### 가중치 분할 보관 (핵심 트릭)
-GitHub 파일당 100MB 제한 회피를 위해 `best.pt`를 `best.pt.part-aa`, `best.pt.part-ab`로 분할.
+### 모델 파일 배치
+공개 repo에는 모델 가중치를 포함하지 않습니다. 실행 전 `model/best.pt`와 `model/vitality/best.onnx`를 별도로 전달받아 배치합니다.
+
+과거 내부 저장소에서는 GitHub 파일당 100MB 제한 회피를 위해 `best.pt`를 `best.pt.part-aa`, `best.pt.part-ab`로 분할해 둔 적이 있습니다.
 
 ```python
 def restore_model_from_parts():
@@ -36,7 +38,7 @@ def restore_model_from_parts():
             out.write(part.read_bytes())  # 순서대로 이어붙임
     tmp_path.replace(MODEL_PATH)          # 원자적 교체
 ```
-서버 첫 추론 요청 시 `best.pt`가 없으면 자동 병합. 모델은 전역 싱글톤으로 1회만 로드.
+분할 파일을 사용하는 내부 배포라면 서버 첫 추론 요청 시 `best.pt`가 없을 때 자동 병합할 수 있습니다. 공개 repo 기준 설치자는 완성된 `best.pt`를 배치하는 흐름을 우선 사용합니다. 모델은 전역 싱글톤으로 1회만 로드됩니다.
 
 ---
 

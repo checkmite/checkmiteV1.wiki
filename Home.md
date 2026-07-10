@@ -8,10 +8,21 @@ Checkmite는 천적응애 사육 품질 관리를 위한 로컬 실행형 AI 이
 
 ```text
 Frontend       React + Vite + TypeScript       :80
+Local dev      React + Vite + TypeScript       :5173
 Backend        Express + Node.js               :3000
 Model API      FastAPI + YOLO/OpenCV/ONNX      :8000
 Database       PostgreSQL                      :5432
 ```
+
+## 처음 보는 학생 추천 순서
+
+1. [설치 방법](설치-방법)에서 Node.js, Python, PostgreSQL, 모델 파일을 준비합니다.
+2. [모델 파일 준비](모델-파일-준비)에 따라 `model/best.pt`, `model/vitality/best.onnx`를 배치합니다.
+3. [환경변수 설정](환경변수-설정)에서 `.env`를 만들고 DB와 모델 경로를 확인합니다.
+4. [실행 방법](실행-방법)에 따라 Model API, Backend API, Frontend를 각각 실행합니다.
+5. 브라우저에서 사육박스를 하나 등록하고, 샘플 이미지/영상으로 분석 결과가 저장되는지 확인합니다.
+
+성공 기준은 `GET /api/health`, `GET /health`, `GET /api/culture-boxes`가 모두 정상 응답하고, 화면의 사육박스 관리 탭에서 등록/수정이 되는 것입니다.
 
 ## 문서 목차
 
