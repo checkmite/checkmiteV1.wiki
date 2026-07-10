@@ -14,7 +14,7 @@ Model API      FastAPI + YOLO/OpenCV/ONNX      :8000
 Database       PostgreSQL                      :5432
 ```
 
-## 읽는 순서
+## WIKI 구성
 
 1. [설치 방법](설치-방법)에서 Node.js, Python, PostgreSQL을 준비합니다.
 2. [구성 방법](구성-방법)에서 `.env`, DB, 모델 파일 경로를 맞춥니다.
